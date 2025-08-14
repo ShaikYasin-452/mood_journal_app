@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Mood Journal • Login</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@300;500;700&display=swap" rel="stylesheet">
+
+  <!-- global colour / layout variables -->
+  <link rel="stylesheet" href="styles.css">
+  <!-- small layout helper just for this screen -->
+  <link rel="stylesheet" href="login.css">
+</head>
+
+<body class="loginBg">
+  <div class="loginBox">
+    <h1>🪄 Choose your profile</h1>
+
+    <!-- ── profile list ── -->
+    <select id="userSelect">
+      <option value="" disabled selected hidden>— select profile —</option>
+    </select>
+    <button id="enterBtn">Enter Journal ➜</button>
+
+    <p>— or create / edit —</p>
+    <input id="newName"  placeholder="Your name"/>
+    <input id="newEmoji" maxlength="2" placeholder="Emoji 🙂"/>
+    <input id="newPin"   maxlength="4" placeholder="4-digit PIN (optional)"/>
+    <button id="createBtn">Save Profile</button>
+  </div>
+
+  <!-- ── PIN dialog ── -->
+  <dialog id="pinModal">
+    <form method="dialog">
+      <h3>Enter PIN 🔒</h3>
+      <input id="pinInput" maxlength="4" pattern="\d{4}" autofocus/>
+      <div class="pinBtns">
+        <button value="cancel">Cancel</button>
+        <button id="pinOk" value="ok">OK</button>
+      </div>
+    </form>
+    <p id="pinMsg" class="error"></p>
+  </dialog>
+
+  <!-- helper & main logic (keep both in the same folder as this file) -->
+  <script src="pin.js"></script>
+  <script src="login.js"></script>
+</body>
+</html>

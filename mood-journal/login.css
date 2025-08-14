@@ -1,0 +1,72 @@
+/* ─── full CSS for the login screen ─── */
+
+/* background & centering */
+.loginBg{
+  display:flex;justify-content:center;align-items:center;
+  height:100vh;background:var(--bg-grad);
+  font-family:'Nunito',sans-serif;
+}
+
+/* main card */
+.loginBox{
+  background:var(--card);
+  padding:2rem 2.5rem;
+  border-radius:14px;
+  backdrop-filter:blur(14px);
+  text-align:center;
+  box-shadow:0 8px 24px rgba(0,0,0,.12);
+}
+.loginBox h1{
+  margin-bottom:1rem;
+  font-family:'Bebas Neue',cursive;
+}
+
+/* basic inputs / selects */
+.loginBox select,
+.loginBox input{
+  width:100%;
+  padding:.7rem .9rem;
+  margin:.4rem 0;
+  border-radius:8px;
+  border:1px solid #ccc;
+  font-size:1rem;
+}
+
+/* big buttons */
+.loginBox button{
+  width:100%;
+  padding:.7rem 1rem;
+  margin:.5rem 0;
+  border:none;border-radius:8px;
+  font-weight:700;
+  background:var(--accent);
+  color:#fff;
+  cursor:pointer;
+}
+
+/* ─── PIN modal ─── */
+dialog#pinModal{
+  border:none;
+  border-radius:12px;
+  padding:1.2rem 1.5rem;
+  background:var(--card);
+  backdrop-filter:blur(10px);
+  box-shadow:0 6px 18px rgba(0,0,0,.2);
+  text-align:center;
+}
+dialog#pinModal input{
+  width:100%;padding:.6rem .8rem;margin:.8rem 0;
+  border-radius:8px;border:1px solid #ccc;font-size:1rem;
+}
+.pinBtns{
+  display:flex;gap:.8rem;justify-content:center;
+}
+.pinBtns button{
+  flex:1;padding:.6rem 0;
+  border:none;border-radius:8px;
+  font-weight:700;background:var(--accent);color:#fff;
+  cursor:pointer;
+}
+.error{
+  color:#d32f2f;font-size:.85rem;margin-top:.4rem;
+}

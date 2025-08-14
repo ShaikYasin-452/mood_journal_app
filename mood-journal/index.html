@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Mood Journal</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@300;500;700&display=swap" rel="stylesheet">
+
+  <!-- Font-Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>🌈 Mood Journal</h1>
+
+    <!-- left side -->
+    <span   id="userLabel"></span>
+    <button id="logoutBtn"  title="Logout">🚪</button>
+
+    <!-- backup controls -->
+    <button id="exportBtn" title="Download backup">⬇️</button>
+    <button id="importBtn" title="Import backup">⬆️</button>
+    <input  id="importChooser" type="file" accept="application/json" hidden>
+
+    <!-- right side -->
+    <span   id="streakBadge" class="streak"></span>
+    <button id="themeToggle" title="Toggle light / dark">🌙</button>
+  </header>
+
+  <div id="summaryContainer"></div>
+
+  <main class="container">
+    <!-- ── Entry form ── -->
+    <section id="entry-form">
+      <h2>Log today’s mood</h2>
+
+      <form id="moodForm">
+        <label for="moodSelect">Mood</label>
+        <select id="moodSelect" required>
+          <option value="">Select…</option>
+          <option value="5">😃 Happy</option>
+          <option value="4">😊 Calm</option>
+          <option value="3">😐 Neutral</option>
+          <option value="2">😟 Stressed</option>
+          <option value="1">😢 Sad</option>
+        </select>
+
+        <label for="dateInput">Date</label>
+        <input type="date" id="dateInput" required>
+
+        <label for="noteInput">Journal entry</label>
+        <div class="noteWrap">
+          <textarea id="noteInput" rows="4" maxlength="500"
+                    placeholder="What happened today? (max 500 characters)"></textarea>
+          <button type="button" id="micBtn" class="mic" title="Voice input">
+            <i class="fas fa-microphone"></i>
+          </button>
+        </div>
+
+        <button type="submit" id="saveBtn"><i class="fas fa-save"></i> Save</button>
+      </form>
+    </section>
+
+    <!-- ── Entries ── -->
+    <section id="entries">
+      <h2>Your entries</h2>
+      <ul id="entryList"></ul>
+    </section>
+
+    <!-- ── 7-day chart ── -->
+    <section id="trend">
+      <h2>Last 7-day trend</h2>
+      <div id="spinner" class="spinner"></div>
+      <canvas id="moodChart" width="350" height="200"></canvas>
+    </section>
+  </main>
+
+  <div id="toast" class="toast">Saved ✅</div>
+
+  <!-- confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
